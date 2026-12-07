@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import { services, servicePhoto } from '../data/site';
+const N = String(services.length).padStart(2, '0');
+---
+<Page title="Services" description="Brand building, content strategy, social media marketing, video production and creative campaigns, from a marketing studio in Hyderabad.">
+  <!-- now showing (user's pick): the six names stacked giant, one shared width; the one at the middle of the scroll lights up
+       and the monitor cuts to its photo and line. Without JS every name and line is listed, with the first photo. -->
+  <section class="show" style={`--n: ${services.length}`} aria-labelledby="services-title">
+    <div class="show__stage wrap">
+      <div class="show__head">
+        <h1 class="show__lede" id="services-title">What we do for brands.</h1>
+      </div>
+      <ol class="show__list">
+        {services.map((s) => (
+          <li class="show__item"><h2 class="show__name"><span>{s.name}</span></h2><p class="show__line">{s.what}</p></li>
+        ))}
+      </ol>
+      <div class="monitor show__monitor" aria-hidden="true">
+        <div class="monitor__shots">
+          {services.map((s, i) => <img class:list={['monitor__shot', { 'is-on': i === 0 }]} src={servicePhoto(s.name)} alt="" width="768" height="1344" loading={i ? 'lazy' : 'eager'} decoding="async" />)}
+        </div>
+        <span class="show__cap">
+          <span class="mono show__count"><span data-show-n>01</span> / {N}</span>
+          <span class="monitor__name" data-show-name>{services[0].name}</span>
+          <span class="show__what" data-show-what>{services[0].what}</span>
+        </span>
+        <span class="monitor__sweep"></span>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/services';
+  </script>
+</Page>

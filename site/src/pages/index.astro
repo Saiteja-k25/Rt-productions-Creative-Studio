@@ -1,0 +1,229 @@
+---
+import LogoDefs from '../components/LogoDefs.astro';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource-variable/anybody/wdth.css';
+import '../styles/global.css';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import X from '@lucide/astro/icons/x';
+import Header from '../components/Header.astro';
+import Dial from '../components/Dial.astro';
+import FootBand from '../components/FootBand.astro';
+import BriefForm from '../components/BriefForm.astro';
+import { PHONE, EMAIL, IG, reels, steps, services } from '../data/site';
+
+const spacers = ['top', 'work', 'studio', 'process', 'services'];   // the footer itself is the last stretch
+const ic = { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' };
+// the footer's fill-in-the-blank: what RT makes; it starts on Brand and cycles (main.ts keeps the links in step)
+const WORDS = ['Brand', 'Reels', 'Content', 'Campaign'];
+
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'RT Productions',
+  description: 'Marketing studio in Hyderabad. Content strategy, video production and social media marketing.',
+  telephone: PHONE, email: EMAIL, sameAs: [IG],
+  founder: { '@type': 'Person', name: 'Rohan Thatipally' },
+  address: { '@type': 'PostalAddress', streetAddress: 'B/36, Plot No. 25, Vittal Rao Nagar, Madhapur', addressLocality: 'Hyderabad', addressRegion: 'Telangana', postalCode: '500081', addressCountry: 'IN' },
+};
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RT Productions | Marketing studio in Hyderabad</title>
+  <meta name="description" content="RT Productions is a marketing studio in Hyderabad. We think, shoot and grow brands: content strategy, video production and social media marketing." />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/switzer-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content="RT Productions | Marketing studio in Hyderabad" />
+  <meta property="og:description" content="Good content gets views. Strategic content builds brands." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- choose stage mode before first paint, so the layout never jumps when the script arrives -->
+  <script is:inline>document.documentElement.classList.add('js', matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'motion')</script>  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <LogoDefs />
+
+  <!-- Preloader: the brushstroke -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__logo" viewBox="72 64 3252 1660">
+      <defs>
+        <mask id="mR" maskUnits="userSpaceOnUse" x="-1000" y="-200" width="6000" height="2400"><polygon id="wipeR" fill="#fff" points="0,0" /></mask>
+        <mask id="mT" maskUnits="userSpaceOnUse" x="-1000" y="-200" width="6000" height="2400"><polygon id="wipeT" fill="#fff" points="0,0" /></mask>
+      </defs>
+      <g class="loader__mark" fill="#E42627" fill-rule="evenodd">
+        <use href="#lg-r" mask="url(#mR)" /><use href="#lg-t" mask="url(#mT)" />
+      </g>
+      <g fill="#EDEDED">
+        {Array.from({ length: 11 }, (_, i) => <use class="loader__ltr" href={`#lg-l${i}`} />)}
+      </g>
+    </svg>
+    <p class="loader__count mono"><span id="loaderCount">000</span></p>
+  </div>
+
+  <Header home />
+
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <!-- RT's white cyc: the studio wall that rises for the light chapters -->
+  <div class="cyc" id="cyc" aria-hidden="true"></div>
+
+  <main id="main" class="layers">
+    <!-- 01 Hero: the set -->
+    <section class="layer hero" id="top" data-layer="top">
+      <div class="hero__fallback" aria-hidden="true">
+        <svg viewBox="72 64 3252 1490"><use href="#lg-mark" /></svg>
+        <svg class="hero__fallback-ref" viewBox="72 64 3252 1490"><use href="#lg-mark" /></svg>
+      </div>
+      <div class="hero__copy">
+        <!-- struck views (user's pick): poster type at one shared width (main.ts fitHero; each half-line on phones);
+             the red brush strikes through VIEWS as the page opens -->
+        <h1 class="hero__title">
+          <span class="line"><span class="hl"><span class="hs">Good content</span> <span class="hs">gets <span class="hero__struck">views.<i class="hero__strike" aria-hidden="true"></i></span></span></span></span>
+          <span class="line"><span class="hl"><span class="hs">Strategic content</span> <span class="hs">builds <span class="hero__red">brands.</span></span></span></span>
+        </h1>
+        <p class="hero__sub" data-hero>RT Productions is a marketing studio in Hyderabad. We think, shoot and grow brands.</p>
+      </div>
+    </section>
+
+    <!-- 02 Work: every reel has a thought behind it -->
+    <section class="layer work" id="work" data-layer="work" aria-labelledby="work-title">
+      <div class="work__head">
+        <h2 class="h2" id="work-title" data-lines>Every reel has a thought behind it.</h2>
+      </div>
+      <ol class="reels" id="reels">
+        {reels.map((r) => (
+          <li class:list={['reels__item', { 'reels__item--dark': r.dark }]}><img src={r.logo} alt={r.client} loading="lazy" decoding="async" /></li>
+        ))}
+      </ol>
+      <div class="work__info" id="workInfo" data-fade>
+        <p class="work__client" data-w="client">{reels[0].client}</p>
+      </div>
+      <script type="application/json" id="reelData" set:html={JSON.stringify(reels)} />
+    </section>
+
+    <!-- 03 Studio: the lights come on -->
+    <section class="layer studio on-cyc" id="studio" data-layer="studio" aria-labelledby="studio-title">
+      <div class="studio__grid">
+        <!-- a billing block: each line stretches out to the full width as you scroll in (fitted by main.ts) -->
+        <h2 class="bill" id="studio-title">
+          <span class="bl"><span class="bw">Creative</span> <span class="bw">thinking.</span></span>
+          <span class="bl bl--red"><span class="bw">Strategic</span> <span class="bw">execution.</span></span>
+          <span class="bl"><span class="bw">Brand</span> <span class="bw">growth.</span></span>
+        </h2>
+        <div class="studio__text" data-fade>
+          <p>RT Productions is a marketing studio in Madhapur, Hyderabad, founded by Rohan Thatipally. We plan, shoot, edit and run content for brands that want to be remembered, not just seen.</p>
+          <ul class="facts">
+            <li><span class="mono">Clients</span>7 major brands, worked with exclusively</li>
+            <li><span class="mono">In-house</span>Strategy, shoot, edit and growth under one roof</li>
+            <li><span class="mono">Studio</span>Madhapur, Hyderabad</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Process -->
+    <section class="layer process on-cyc" id="process" data-layer="process" aria-labelledby="process-title">
+      <div class="process__grid">
+        <h2 class="process__title" id="process-title" data-lines>How a brand grows here.</h2>
+        <!-- scroll swells the active step to full width and weight; the others shrink to outlines -->
+        <ol class="acc">
+          {steps.map((s) => (
+            <li class="acc__step">
+              <h3 class="acc__name">{s.name}</h3>
+              <p class="acc__note"><span class="acc__n" aria-hidden="true">{s.n}</span><span>{s.text}</span></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 Services: the call sheet -->
+    <section class="layer services" id="services" data-layer="services" aria-labelledby="services-title">
+      <div class="wrap services__grid">
+        <div>
+          <h2 class="h2" id="services-title" data-lines>What we do for brands.</h2>
+          <ul class="sheet">
+            {services.map((s) => (
+              <li data-fade>
+                <div class="sheet__row" data-service={s.name}>
+                  <span class="sheet__name">{s.name}</span>
+                  <span class="sheet__what">{s.what}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="monitor" aria-hidden="true" data-fade>
+          <!-- one AI-generated stand-in photo per service (Recraft, Dec 2026); swap for real RT shoots when they're ready -->
+          <div class="monitor__shots">
+            {services.map((s, i) => <img class:list={['monitor__shot', { 'is-on': i === 0 }]} data-src={`/services/${s.name.toLowerCase().replace(/ /g, '-')}.webp`} data-service={s.name} alt="" width="768" height="1344" decoding="async" />)}
+          </div>
+          <span class="monitor__name" id="monitorName">{services[0].name}</span>
+          <span class="monitor__sweep"></span>
+        </div>
+      </div>
+      <!-- phones and portrait tablets (user's pick "Full-screen scenes"): each service fills the screen in turn as you scroll;
+           main.ts setScene writes the caption and cuts the photo -->
+      <div class="scenes" aria-hidden="true">
+        {services.map((s, i) => <img class:list={['scenes__shot', { 'is-on': i === 0 }]} data-src={`/services/${s.name.toLowerCase().replace(/ /g, '-')}.webp`} data-name={s.name} data-what={s.what} alt="" width="768" height="1344" decoding="async" />)}
+        <div class="scenes__shade"></div>
+        <div class="scenes__cap">
+          <span class="mono scenes__n">01 / {String(services.length).padStart(2, '0')}</span>
+          <span class="scenes__word"><span class="scenes__a">{services[0].name.split(' ').slice(0, -1).join(' ')}</span><span class="scenes__b">{services[0].name.split(' ').slice(-1)[0]}</span></span>
+          <p class="scenes__what">{services[0].what}</p>
+          <span class="scenes__bar">{services.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</span>
+        </div>
+        <span class="scenes__sweep"></span>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- scroll length only: the page itself never moves, scroll plays the chapters -->
+  <div class="track" aria-hidden="true">
+    {spacers.map((id) => <div class="spacer" data-spacer={id}></div>)}
+  </div>
+
+  <!-- 06 The wrap: a call to action over the stage, then the footer band. It scrolls in like a page footer. -->
+  <footer class="foot" id="contact" data-spacer="outro" data-layer="outro" aria-labelledby="contact-title">
+    <div class="foot__stage">
+      <svg class="foot__still" viewBox="72 64 3252 1490" aria-hidden="true"><use href="#lg-mark" /></svg>
+      <!-- fill in the blank: the red word changes by itself (main.ts); the line opens the brief form, with that service ticked -->
+      <div class="foot__cta ask">
+        <h2 class="ask__line" id="contact-title">
+          <button class="ask__link" type="button" aria-haspopup="dialog" aria-controls="brief">
+            <span class="ask__lead">Let's build your</span>
+            <!-- the first word repeats at the end so the roll can loop forward without a jump -->
+            <span class="ask__roll" aria-hidden="true"><span class="ask__track">{[...WORDS, WORDS[0]].map((w) => <span class="ask__w">{w}</span>)}</span></span>
+            <span class="sr-only" data-ask-word>{WORDS[0].toLowerCase()}</span>
+          </button>
+        </h2>
+        <p class="ask__meta" data-fade>
+          <button class="ask__start" type="button" aria-haspopup="dialog" aria-controls="brief">Start your brief <ArrowUpRight class="arw" {...ic} /></button>
+        </p>
+      </div>
+    </div>
+    <FootBand />
+  </footer>
+
+  <!-- the brief: a full-screen sheet; main.ts sends it to the studio inbox through FormSubmit (the site has no server) -->
+  <dialog class="brief" id="brief" aria-labelledby="brief-title" data-lenis-prevent>
+    <div class="brief__in wrap">
+      <div class="brief__top">
+        <button class="brief__x" type="button" aria-label="Close the brief"><X size={26} stroke-width={1.75} aria-hidden="true" /></button>
+      </div>
+      <h2 class="brief__title" id="brief-title">Let's build your <span data-ask-word>{WORDS[0].toLowerCase()}</span></h2>
+      <BriefForm />
+    </div>
+  </dialog>
+
+  <Dial />
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</body>
+</html>

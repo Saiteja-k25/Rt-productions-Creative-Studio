@@ -1,0 +1,42 @@
+---
+// The Classic footer band: logo, tagline, link columns and the giant RT (Home's footer and every page).
+import MapPin from '@lucide/astro/icons/map-pin';
+import Mail from '@lucide/astro/icons/mail';
+import BrandIcon from './BrandIcon.astro';
+import { wa, TALK, EMAIL, IG, MAP } from '../data/site';
+const ic = { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' };
+---
+<div class="foot__band">
+  <div class="foot__info wrap">
+    <div class="foot__brand" data-fade>
+      <svg viewBox="72 64 3252 1660" role="img" aria-label="RT Productions"><use href="#lg-lockup" /></svg>
+      <p>Creative thinking. Strategic execution. Brand growth.</p>
+      <small>© 2026 RT Productions. All rights reserved.</small>
+    </div>
+    <div class="foot__col foot__col--studio" data-fade>
+      <h3 class="mono">Studio</h3>
+      <ul><li><a class="foot__link" href={MAP} target="_blank" rel="noopener"><MapPin {...ic} /><span>Vittal Rao Nagar, Madhapur<br />Hyderabad 500081</span><span class="sr-only"> (B/36, Plot No. 25)</span></a></li></ul>
+    </div>
+    <div class="foot__col foot__col--contact" data-fade>
+      <h3 class="mono">Contact</h3>
+      <ul>
+        <li><a class="foot__link" href={wa(TALK)} target="_blank" rel="noopener"><BrandIcon name="whatsapp" /><span>WhatsApp</span></a></li>
+        <li><a class="foot__link" href={`mailto:${EMAIL}`}><Mail {...ic} /><span>rtproductions97@<wbr />gmail.com</span></a></li>
+      </ul>
+    </div>
+    <div class="foot__col foot__col--social" data-fade>
+      <h3 class="mono">Social</h3>
+      <ul><li><a class="foot__link" href={IG} target="_blank" rel="noopener"><BrandIcon name="instagram" /><span>Instagram</span><span class="sr-only"> @rtproductions_official</span></a></li></ul>
+    </div>
+  </div>
+  <!-- the giant RT, cropped by the bottom edge; it brush-writes itself when the wrap arrives -->
+  <div class="foot__giant" aria-hidden="true">
+    <svg viewBox="72 64 3252 1490">
+      <defs>
+        <mask id="fR" maskUnits="userSpaceOnUse" x="-1000" y="-200" width="6000" height="2400"><polygon id="fwipeR" fill="#fff" points="-1000,-200 5000,-200 5000,2200 -1000,2200" /></mask>
+        <mask id="fT" maskUnits="userSpaceOnUse" x="-1000" y="-200" width="6000" height="2400"><polygon id="fwipeT" fill="#fff" points="-1000,-200 5000,-200 5000,2200 -1000,2200" /></mask>
+      </defs>
+      <g fill="#E42627" fill-rule="evenodd"><use href="#lg-r" mask="url(#fR)" /><use href="#lg-t" mask="url(#fT)" /></g>
+    </svg>
+  </div>
+</div>

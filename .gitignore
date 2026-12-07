@@ -1,0 +1,18 @@
+# Not RT's to publish (third-party reference material, 157 MB video)
+/References-of-org-ALCHE-studio-site/
+
+# Working files: QA screenshots, tool caches, storyboard, original photo
+/.jury/
+/.playwright-mcp/
+/.claude/
+/storyboard/
+/founder-rohan-thatipally-pfp.jpg
+
+# Private plan (names other businesses); repo is public
+/PLAN.md
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+*.log

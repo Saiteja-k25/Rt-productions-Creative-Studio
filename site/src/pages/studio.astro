@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+// the studio paragraph (approved copy from Home), lit word by word as you scroll; the promise at the end turns red
+const TEXT = 'RT Productions is a marketing studio in Madhapur, Hyderabad, founded by Rohan Thatipally. We plan, shoot, edit and run content for brands that want to be remembered, not just seen.';
+const words = TEXT.split(' ');
+const red = words.indexOf('remembered,');
+---
+<Page title="Studio" description="RT Productions is a marketing studio in Madhapur, Hyderabad, founded by Rohan Thatipally. We plan, shoot, edit and run content for brands.">
+  <!-- the manifesto (user's pick): pinned while its words light up with the scroll; without motion it is simply lit -->
+  <section class="mani" aria-labelledby="studio-title">
+    <div class="mani__stage wrap">
+      <h1 class="mani__text" id="studio-title">{words.map((w, i) => <><span class:list={['mw', { 'mw--red': i >= red }]}>{w}</span>{' '}</>)}</h1>
+    </div>
+  </section>
+
+  <a class="fstrip wrap" href="/founder">
+    <span class="fstrip__ph"><img src="/founder/rohan-thatipally.webp" alt="" width="720" height="800" loading="lazy" decoding="async" /></span>
+    <span class="fstrip__txt">
+      <span class="mono fstrip__by">Founded by</span>
+      <span class="fstrip__name"><span>Rohan</span> <span>Thatipally</span></span>
+    </span>
+    <span class="fstrip__go">Meet the founder <ArrowUpRight class="arw" size={22} stroke-width={1.75} aria-hidden="true" /></span>
+  </a>
+  <script>
+    import '../scripts/studio';
+  </script>
+</Page>

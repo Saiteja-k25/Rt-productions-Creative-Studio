@@ -1,0 +1,42 @@
+---
+// Every page except Home: the header, the dial and the Classic footer around its own content. No 3D here.
+import LogoDefs from '../components/LogoDefs.astro';
+import Header from '../components/Header.astro';
+import Dial from '../components/Dial.astro';
+import FootBand from '../components/FootBand.astro';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource-variable/anybody/wdth.css';
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const full = `${title} | RT Productions, Hyderabad`;
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#070707" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>document.documentElement.classList.add('js'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce');</script>
+</head>
+<body class="pg">
+  <a class="skip" href="#main">Skip to content</a>
+  <LogoDefs />
+  <Header />
+  <main id="main"><slot /></main>
+  <footer class="foot foot--page"><FootBand /></footer>
+  <Dial />
+  <script>
+    import '../scripts/page';
+  </script>
+</body>
+</html>

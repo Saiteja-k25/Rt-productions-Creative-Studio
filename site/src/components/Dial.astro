@@ -1,0 +1,47 @@
+---
+// The dial menu (teepin-style ring, in RT's colours). dial.ts places and turns it.
+import { MENU } from '../data/site';
+import FounderCard from './FounderCard.astro';
+import Curtain from './Curtain.astro';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const cur = MENU.findIndex((m) => m.href === path);
+const ticks = Array.from({ length: 120 }, (_, i) => i);   // one every 3°, a long one every 15°
+---
+<dialog class="dial" id="dial" aria-label="Menu" data-current={cur} data-lenis-prevent>
+  <div class="dial__scrim"></div>
+  <div class="dial__ring" aria-hidden="true">
+    <svg viewBox="-100 -100 200 200">
+      <defs>
+        <radialGradient id="dialG"><stop offset="0" stop-color="#171717" /><stop offset=".62" stop-color="#0c0c0c" /><stop offset="1" stop-color="#080808" /></radialGradient>
+        <path id="dialPath" d="M -62 0 a 62 62 0 1 1 124 0 a 62 62 0 1 1 -124 0" />
+      </defs>
+      <circle class="dial__disc" r="99.6" fill="url(#dialG)" />
+      <g class="dial__ticks">{ticks.map((i) => <line class:list={[{ long: i % 5 === 0 }]} x1={i % 5 ? -95.5 : -92.5} x2="-98" transform={`rotate(${i * 3})`} />)}</g>
+      <circle class="dial__hair" r="89" />
+      <circle class="dial__hair" r="74" />
+      <g class="dial__words"><text textLength="386" lengthAdjust="spacing"><textPath href="#dialPath">RT PRODUCTIONS · THINK · SHOOT · POST · GROW · MADHAPUR · HYDERABAD ·</textPath></text></g>
+      <circle class="dial__core" r="36" />
+      <svg x="-25" y="-11.5" width="50" height="23" viewBox="72 64 3252 1490"><use href="#lg-mark" /></svg>
+      <!-- the active spot: a red arc on the rim and a ring round the marker, fixed at the far left -->
+      <path class="dial__arc" d="M -97.5 -17.2 A 99 99 0 0 0 -97.5 17.2" />
+      <circle class="dial__halo" cx="-81.5" r="4.2" />
+    </svg>
+  </div>
+  <nav class="dial__nav" aria-label="Main">
+    <ul>
+      {MENU.map((m, i) => (
+        <li class="dial__arm"><a class="dial__item" href={m.href} aria-current={i === cur ? 'page' : undefined}><span class="dial__lbl"><span class="dial__n">{m.n}</span>{m.name}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="dial__now" aria-hidden="true">
+    <p class="dial__mask"><span class="dial__word" data-now-word>Home</span></p>
+  </div>
+  <div class="dial__founder" hidden><FounderCard id="dialFounder" /></div>
+  <button class="burger is-x dial__x" type="button" aria-label="Close menu"><i></i><i></i></button>
+  <!-- the way out (it lives in the dialog, the top layer, so nothing can cover it) -->
+  <Curtain dir="out" />
+</dialog>
+<script>
+  import '../scripts/dial';
+</script>

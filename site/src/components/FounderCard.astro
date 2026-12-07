@@ -1,0 +1,17 @@
+---
+// Rohan's card: inside the dial (when Founder is the active item) and as the /founder page.
+// Rule: never mention his other businesses anywhere on the RT site.
+import BrandIcon from './BrandIcon.astro';
+interface Props { id?: string; heading?: 'h1' | 'h2' }
+const { id, heading = 'h2' } = Astro.props;
+const H = heading;
+---
+<article class="fcard" id={id} aria-labelledby={id ? `${id}-name` : 'founder-name'}>
+  <img class="fcard__photo" src="/founder/rohan-thatipally.webp" alt="Rohan Thatipally in a maroon shirt and dark glasses, side-lit against a dark wall" width="720" height="800" loading="lazy" decoding="async" />
+  <div class="fcard__text">
+    <p class="mono fcard__role">Founder, RT Productions</p>
+    <H class="fcard__name" id={id ? `${id}-name` : 'founder-name'}><span>Rohan</span> <span>Thatipally</span></H>
+    <p class="fcard__bio">The mind behind RT Productions. Rohan built the studio on one belief: a reel without a thought behind it is just noise. Part strategist, part director, he treats every brand like a film with a story worth telling, and every frame like it has a job to do. Bold ideas, sharp execution, and an obsession with the details most people never notice.</p>
+    <a class="fcard__ig" href="https://www.instagram.com/rohanthatipally/" target="_blank" rel="noopener"><BrandIcon name="instagram" /><span>@rohanthatipally</span></a>
+  </div>
+</article>

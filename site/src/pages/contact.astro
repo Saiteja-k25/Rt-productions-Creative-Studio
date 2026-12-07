@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import BriefForm from '../components/BriefForm.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import { wa, TALK, EMAIL, IG, MAP } from '../data/site';
+// the same fill-in-the-blank as Home's footer: the red word changes by itself (contact.ts)
+const WORDS = ['Brand', 'Reels', 'Content', 'Campaign'];
+const ic = { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' };
+---
+<Page title="Contact" description="Start a brief with RT Productions in Madhapur, Hyderabad, or reach us on WhatsApp, email or Instagram.">
+  <!-- the big ask (user's pick): Home's footer line full screen; tapping it goes to the brief below -->
+  <section class="cask wrap ask" aria-labelledby="contact-title">
+    <svg class="foot__still" viewBox="72 64 3252 1490" aria-hidden="true"><use href="#lg-mark" /></svg>
+    <h1 class="ask__line" id="contact-title">
+      <a class="ask__link" href="#brief-form">
+        <span class="ask__lead">Let's build your</span>
+        <span class="ask__roll" aria-hidden="true"><span class="ask__track">{[...WORDS, WORDS[0]].map((w) => <span class="ask__w">{w}</span>)}</span></span>
+        <span class="sr-only" data-ask-word>{WORDS[0].toLowerCase()}</span>
+      </a>
+    </h1>
+    <p class="ask__meta"><a class="ask__start" href="#brief-form">Start your brief <ArrowDown class="arw" {...ic} /></a></p>
+  </section>
+
+  <section class="cform wrap" id="brief-form" aria-labelledby="brief-title">
+    <div class="cform__main">
+      <h2 class="cform__title" id="brief-title">Your brief</h2>
+      <BriefForm />
+    </div>
+    <aside class="cform__side" aria-label="Other ways to reach us">
+      <p class="mono">Or just talk</p>
+      <ul>
+        <li><a class="foot__link" href={wa(TALK)} target="_blank" rel="noopener"><BrandIcon name="whatsapp" /><span>WhatsApp</span></a></li>
+        <li><a class="foot__link" href={`mailto:${EMAIL}`}><Mail {...ic} /><span>rtproductions97@<wbr />gmail.com</span></a></li>
+        <li><a class="foot__link" href={IG} target="_blank" rel="noopener"><BrandIcon name="instagram" /><span>@rtproductions_official</span></a></li>
+        <li><a class="foot__link" href={MAP} target="_blank" rel="noopener"><MapPin {...ic} /><span>B/36, Plot No. 25, Vittal Rao Nagar,<br />Madhapur, Hyderabad 500081</span></a></li>
+      </ul>
+    </aside>
+  </section>
+  <script>
+    import '../scripts/contact';
+  </script>
+</Page>

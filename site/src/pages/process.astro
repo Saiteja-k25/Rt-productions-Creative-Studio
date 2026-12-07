@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import { steps } from '../data/site';
+---
+<Page title="Process" description="How a brand grows at RT Productions, Hyderabad: think, shoot, post, grow.">
+  <!-- fill-up words (user's pick): each step's word fills solid from left to right as you scroll, a red playhead at its edge;
+       its line appears once the word is full. Without motion every word is simply full. -->
+  <section class="fill" aria-labelledby="process-title">
+    <div class="fill__stage wrap">
+      <div class="fill__head">
+        <h1 class="fill__lede" id="process-title">How a brand grows here.</h1>
+      </div>
+      <ol class="fill__list">
+        {steps.map((s) => (
+          <li class="fill__row">
+            <span class="mono fill__n" aria-hidden="true">{s.n}</span>
+            <h2 class="fill__w"><span class="fill__o">{s.name}</span><span class="fill__f" aria-hidden="true">{s.name}</span><i class="fill__bar" aria-hidden="true"></i></h2>
+            <p class="fill__txt">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <script>
+    import '../scripts/process';
+  </script>
+</Page>

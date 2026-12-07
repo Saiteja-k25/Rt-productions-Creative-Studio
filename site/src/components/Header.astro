@@ -1,0 +1,15 @@
+---
+// Every page: the curtain that lifts after a dial jump, then the logo and the menu button.
+import Curtain from './Curtain.astro';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<Curtain dir="in" />
+<!-- set by the dial just before it leaves a page (this page's name); read here, before the first paint -->
+<script is:inline>try { var v = sessionStorage.getItem('rt-pt'); if (v) { sessionStorage.removeItem('rt-pt'); var d = {}; try { d = JSON.parse(v) || {}; } catch (e) {} var r = document.documentElement, c = document.querySelector('.pt--in'), w = c.querySelector('[data-pt-word]'); r.classList.add('pt-in'); w.textContent = d.name || ''; w.style.setProperty('--len', String((d.name || 'RT').length)); } } catch (e) {}</script>
+<header class="hdr" id="hdr">
+  <a class="hdr__logo" href={home ? '#top' : '/'} aria-label={home ? 'RT Productions, back to top' : 'RT Productions, home'}>
+    <svg viewBox="72 64 3252 1660" aria-hidden="true"><use href="#lg-lockup" /></svg>
+  </a>
+  <button class="burger" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="dial" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i></button>
+</header>
