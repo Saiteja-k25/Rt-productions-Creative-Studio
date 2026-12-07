@@ -300,6 +300,9 @@ html.has-gl .foot__still { display: none; }
 .foot__brand svg { width: 132px; height: auto; color: var(--black); }
 .foot__brand p { margin-top: 14px; max-width: 30ch; font-size: 16px; }
 .foot__brand small { display: block; margin-top: 16px; font-size: 14px; color: var(--mute); }
+.foot__brand .foot__credit { margin-top: 6px; }
+.foot__credit a { color: var(--black); text-decoration: underline 1px var(--red); text-underline-offset: 3px; transition: color .3s var(--ease); }
+.foot__credit a:hover { color: var(--red); }
 .foot__col h3 { color: var(--mute); margin-bottom: 14px; }
 .foot__col li + li { margin-top: 8px; }
 .foot__link { display: inline-flex; align-items: flex-start; gap: 10px; font-size: 16px; padding: 3px 0; }
