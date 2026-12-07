@@ -1,14 +1,17 @@
 ---
-// The brief form (Home's pop-up and /contact). brief.ts checks it and sends it to the studio inbox through FormSubmit.
+// The brief form (Home's pop-up and /contact). brief.ts checks it and sends it to Netlify Forms, which emails the studio.
+// Netlify finds the form in the built HTML (data-netlify), so every field brief.ts sends must exist here by name.
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import { EMAIL, services } from '../data/site';
+import { services } from '../data/site';
 // the brief form's choices (rupees; "Not sure yet" keeps it easy to answer)
 const BUDGETS = ['Under ₹50K', '₹50K – 1L', '₹1L – 3L', '₹3L+', 'Not sure yet'];
 const TIMELINES = ['As soon as possible', 'Within a month', '1 – 3 months', 'Just exploring'];
 ---
-<form class="brief__form" id="briefForm" data-endpoint={`https://formsubmit.co/ajax/${EMAIL}`} novalidate>
+<form class="brief__form" id="briefForm" name="brief" method="POST" data-netlify="true" netlify-honeypot="_honey" novalidate>
         <!-- left empty by people; bots fill it, and those sends are dropped -->
         <input class="brief__honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <!-- the notification email's subject line; brief.ts fills in the sender's name -->
+        <input type="hidden" name="subject" value="New brief from the RT Productions website" />
         <div class="brief__grid">
           <label class="fld"><span class="mono">Name *</span><input name="name" autocomplete="name" required /></label>
           <label class="fld"><span class="mono">Brand / company *</span><input name="brand" autocomplete="organization" required /></label>

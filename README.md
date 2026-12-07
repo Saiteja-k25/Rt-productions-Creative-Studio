@@ -37,7 +37,7 @@ We wrote the code with [Claude Code](https://claude.com/claude-code) as a pair p
 | Smooth scroll | [Lenis](https://lenis.darkroom.engineering), running on GSAP's ticker |
 | Type | Anybody (variable), Switzer, JetBrains Mono |
 | Icons | [Lucide](https://lucide.dev) |
-| Brief form | [FormSubmit](https://formsubmit.co), which emails each brief to the studio |
+| Brief form | [Netlify Forms](https://docs.netlify.com/manage/forms/setup/), which stores each brief and emails it to the studio |
 | Language | TypeScript |
 
 The site respects your system's reduced-motion setting and turns smooth scrolling off when you ask for less motion.

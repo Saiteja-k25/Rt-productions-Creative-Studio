@@ -1,5 +1,6 @@
 /* The brief (Home's pop-up and /contact): every field is required; in reading order the first problem is named and
-   focused. Then it goes to the studio inbox through FormSubmit's AJAX endpoint (the site has no server). */
+   focused. Then it posts to Netlify Forms (the site has no server of its own), which emails it to the studio.
+   This only works on the deployed Netlify site: a local dev server answers the POST with an error. */
 const $ = (s: string) => document.querySelector(s) as HTMLElement;
 // the footer's word -> the service it pre-ticks
 export const SERVICE_FOR: Record<string, string> = { brand: 'Brand building', reels: 'Video production', content: 'Content strategy', campaign: 'Creative campaigns' };
@@ -46,18 +47,19 @@ export function wireBrief(briefForm: HTMLFormElement) {
     send.disabled = true;
     briefNote.textContent = 'Sending…';
     try {
-      const res = await fetch(briefForm.dataset.endpoint as string, {
+      // Netlify Forms wants URL-encoded fields named as in BriefForm.astro; "email" also becomes the reply-to address
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `New brief from ${name}${v('brand') ? `, ${v('brand')}` : ''} (rtproductions website)`,
-          _template: 'table', _captcha: 'false', ...(email ? { _replyto: email } : {}),
-          Name: name, Brand: v('brand'), Phone: phone, Email: email,
-          Services: f.getAll('services').join(', '), Budget: v('budget'), Timeline: v('timeline'), Details: details,
-        }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          'form-name': briefForm.getAttribute('name') || 'brief',
+          subject: `New brief from ${name}${v('brand') ? `, ${v('brand')}` : ''} (rtproductions website)`,
+          _honey: '',
+          name, brand: v('brand'), phone, email,
+          services: f.getAll('services').join(', '), budget: v('budget'), timeline: v('timeline'), details,
+        }).toString(),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.statusText);
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       briefForm.hidden = true;
       $('[data-done-name]').textContent = `, ${name.split(' ')[0]}`;
       const done = $('#briefDone');
